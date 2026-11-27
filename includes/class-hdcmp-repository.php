@@ -11,13 +11,12 @@ if (!defined('ABSPATH')) {
  * single user meta key; guests are stored entirely in a first-party cookie -- mirrors this
  * suite's already-established Wishlist storage pattern.
  *
- * Several competing product-comparison plugins accepted a product id from an AJAX request or a
- * stored list and returned/rendered whatever post existed at that id, without re-checking that
- * it was still a real, published, publicly visible WooCommerce product (CWE-862/CWE-200 --
- * broken access control leading to information disclosure). That let a comparison request
- * surface a draft, a trashed, or a deliberately hidden-from-catalog product's name, price, and
- * image to a visitor who should never have been able to see them at all -- and in the worst
- * cases, a crafted id for an unrelated, non-product post type.
+ * The risk this guards against (CWE-862/CWE-200 -- broken access control leading to
+ * information disclosure): accepting a product id from a request or stored list and rendering
+ * whatever post exists at that id, without re-checking that it is still a real, published,
+ * publicly visible WooCommerce product. That would let a comparison request surface a draft,
+ * trashed, or hidden-from-catalog product's name, price, and image -- or, with a crafted id,
+ * an unrelated non-product post.
  *
  * This plugin re-validates every stored id, every single time the list is read, through
  * is_valid_product() -- never trusting that a value already sitting in the cookie or user meta
