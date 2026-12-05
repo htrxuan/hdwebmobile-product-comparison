@@ -1,8 +1,8 @@
 === HDWebmobile Product Comparison ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, product comparison, compare products, shopping
-Requires at least: 6.9
+Tags: product comparison, compare products, comparison table, side by side, compare
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,19 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Compare products side by side -- only real, published, publicly visible products are ever shown, re-checked fresh every time.
+Let shoppers compare products side by side in a simple table, for guests and logged-in customers, showing only published, visible products.
 
 == Description ==
 
 HDWebmobile Product Comparison lets shoppers add products to a comparison list from the shop or a product page, then view them side by side with the `[hdcmp_compare]` shortcode.
-
-= Security by design =
-A common weakness in product-comparison tools is accepting a product id from a request or a stored list and rendering whatever post exists at that id, without re-checking it is still a real, published, publicly visible WooCommerce product (CWE-862 / CWE-200, broken access control leading to information disclosure). That lets a comparison request surface a draft, a trashed post, or a product deliberately hidden from the catalog -- and in the worst cases, a completely unrelated post type.
-
-This plugin re-validates every stored product id, every single time the list is read, rather than trusting whatever is already sitting in the cookie or account:
-
-* A product only ever appears if it is currently a real, published, WooCommerce product that isn't hidden from the catalog -- checked fresh on every read, never assumed from what was true when it was added.
-* If a product is removed, unpublished, or hidden after being added, it silently disappears from the comparison the next time the list is loaded, and the stored list is corrected to match -- it never lingers as a stale, invisible entry.
 
 = Key Features =
 * A simple "Add to comparison" / "Remove" link on shop and product pages
@@ -30,7 +22,12 @@ This plugin re-validates every stored product id, every single time the list is 
 * Works for guests (a cookie) and logged-in customers (their own account) alike
 * A configurable maximum number of products to compare at once
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Only visible products.** Each product is checked every time the list loads: drafts, private, trashed or hidden products never appear.
+* **Self-cleaning list.** Products you unpublish or hide disappear from saved comparisons automatically.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Compares name, image, and price only in this version -- no custom attribute rows
 * No AJAX "compare" widget/popup -- the toggle link and shortcode table are plain page content
 
@@ -42,6 +39,20 @@ If it helps your site, please consider [leaving an honest review on WordPress.or
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-product-comparison` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Add `[hdcmp_compare]` to any page, then go to **WooCommerce > HDWebmobile > Product Comparison** to set the maximum number of products.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+It does not change the Cart or Checkout, so it works with either.
+
+= Will it work with my theme? =
+The Compare button uses WooCommerce's standard shop and product-page hooks, and the table is placed with a shortcode. Classic themes and block themes using WooCommerce templates are supported.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
